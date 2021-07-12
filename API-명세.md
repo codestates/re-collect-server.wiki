@@ -153,7 +153,7 @@ Status: 204
 
 > 북마크 포지션 전체 수정
 - dragNo의 position을 dropNo의 position으로 바꿔준 뒤, 하위 카드들의 모든 position을 1씩 더하는 API
-- URL: /bookmarks/:dragNo/:dropNo/position
+- URL: /bookmarks/:dragId/:dropId/position
 - METHOD: PATCH
 
 Request
