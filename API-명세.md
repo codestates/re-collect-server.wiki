@@ -168,7 +168,7 @@ Response
 501 { "message" : "failed" }
 ```
 
-🏷 북마크
+🏷  북마크
 > 북마크 추가
 - URL: /bookmark
 - METHOD: POST
