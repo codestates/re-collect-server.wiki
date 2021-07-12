@@ -3,44 +3,59 @@
 - 콜렉트 화면에서 조회될 전체 데이터를 응답한다.
 - URL: /home
 - METHOD: GET
-```
+```js
 Response
 Status: 200 OK
 Content-Type: application/json
 {
    categories: [{
-      no: 13,
+      id: 13,
       title: "Network",
       bookmarks: [{
          id: 1,
          text: "what is the difference between http and https",
-
+         url:"https://www.google.com"
+         importance: 0
+         color:#f24626
+         visitCounts:0
          position: 1, // 카드 위치 순서
       }, {
-         no: 3,
-         content: "문서 정리",
-         position: 2,
+         id: 2,
+         text: "response codes",
+         url:"https://app.gitbook.com/@recollect/s/recollect-final/#reset-password"
+         importance: 1
+         color:#f24626
+         visitCounts:0
+         position: 2, 
       }]
    }, {
-      no: 21,
-      title: "InProgress",
+      id: 24,
+      title: "Nginx",
       bookmarks: [{
-         no: 2,
-         content: "1일 1회화",
-         position: 3,
+         id: 3,
+         text: "nginx documents",
+         url:"http://nginx.org/en/docs/varindex.html"
+         importance: 1
+         color:#f24626
+         visitCounts:0
+         position: 3, 
       }, {
-         no: 3,
-         content: "API 명세 정리",
-         position: 4,
+         id: 4,
+         text: "nginx reverse proxy",
+         url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae"
+         importance: 1
+         color:#f24626
+         visitCounts:0
+         position: 4, 
       }]
    }]
 }
 ```
-📑 리스트
-리스트 추가
-URL: /api/list
-METHOD: POST
-
+> 🗂 카테고리
+- 카테고리 추가
+- URL: /category
+- METHOD: POST
+```js
 Request
 Content-Type: application/json
 {
@@ -50,84 +65,101 @@ Response
 Status: 201 Created
 Content-Type: application/json
 {
-   result: "success",
-   no: 1 // insertId (생성된 아이디)
+   status: "success",
+   id: 1 // 추가된 북마크 아이디
 }
+```
 
-🔖 카드
-카드 추가
-URL: /api/card
-METHOD: POST
+🏷 북마크
+- 북마크 추가
+- URL: /card
+- METHOD: POST
 
-Request
+#### Request
+```js
 Content-Type: application/json
 {
-   listNo: 1,
-   content: "1일 1커밋"
+    categoryId: 1,
+    text: "nginx reverse proxy",
+    url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae"
+    importance: 1
+    color:#f24626
+    visitCounts:0
 }
-Response
+```
+#### Response
+```js
 Status: 201 Created
 Content-Type: application/json
 {
-   result: "success",
-   no: 1, // insertId (생성된 아이디)
-   position: 3, // 카드 위치 순서
+   status: "success",
+   id: 1, // 추가된 북마크 아이디 
+   position: 3, //북마크 위치 순서
 }
+```
 
-카드 수정
-URL: /api/cards/:no
-METHOD: PUT
-
+> 북마크 수정
+- URL: /bookmarks/:id
+- METHOD: PUT
+```js
 Request
 Content-Type: application/json
 {
-   listNo: 1,
-   content: "1일 1회화"
+    categoryId: 1,
+    text: "nginx reverse proxy",
+    url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae",
+    importance: 1,
+    color:#f24626,
+    visitCounts:0
 }
+```
 Response
-Status: 204 No Content
+Status: 204
 
-카드 포지션 한개 수정
-position을 가장 큰 값으로 바꿔주는 API -> 따라서 조회시 최하단에 출력되게 된다.
-URL: /api/cards/:no/position
-METHOD: PATCH
-
+> 북마크 포지션 한개 수정
+- position을 가장 큰 값으로 바꿔주는 API -> 따라서 조회시 최하단에 출력되게 된다.
+- URL: /bookmarks/:id/position
+- METHOD: PATCH
+```js
 Request
 Content-Type: application/json
 {
-   listNo: 1
+   categoryId: 1
 }
+```
 Response
-Status: 204 No Content
+Status: 204 
 
-카드 포지션 전체 수정
-dragNo의 position을 dropNo의 position으로 바꿔준 뒤, 하위 카드들의 모든 position을 1씩 더하는 API -> 따라서 Drag된 카드가 Drop된 위치에 맞게 저장된다.
-URL: /api/cards/:dragNo/:dropNo/position
-METHOD: PATCH
+> 북마크 포지션 전체 수정
+- dragNo의 position을 dropNo의 position으로 바꿔준 뒤, 하위 카드들의 모든 position을 1씩 더하는 API
+- URL: /bookmarks/:dragNo/:dropNo/position
+- METHOD: PATCH
 
 Request
+```js
 Content-Type: application/json
 {
-   listNo: 1
+   categoryId: 1
 }
+```
 Response
-Status: 204 No Content
+Status: 204 
 
-카드 삭제
-URL: /api/cards/:no
-METHOD: DELETE
+> 북마크 삭제
+- URL: /bookmakrs/:id
+- METHOD: DELETE
 
 Response
-Status: 204 No Content
+Status: 204 
 
-🚫 에러 응답
-404
-(1) 존재하지 않는 URL에 접근했을 때
-(2) 존재하지 않는 데이터에게 CRUD를 시도할 때 등
-
+> 🚫 에러 응답 404
+1. 존재하지 않는 URL에 접근했을 때
+2. 존재하지 않는 데이터에게 CRUD를 시도할 때 등
+```js
 Status: 404 Not Found
 Content-Type: application/json
 {
-   result: "error"
-   msg: "존재하지 않는 리소스입니다."
+   status: "error"
+   message: "failed"
 }
+```
