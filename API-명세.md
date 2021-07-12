@@ -19,6 +19,14 @@
 > 프로필 수정
 - URL: /profile/username
 - URL: /profile/pwd
+```js
+Content-Type: application/json
+{
+  pwd:
+  newPwd1:
+  newPwd2:
+}
+```
 - URL: /profile/gitRepo
 - URL: /profile/company
 
