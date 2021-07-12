@@ -52,16 +52,19 @@ Content-Type: application/json
 }
 ```
 > 🗂 카테고리
-- 카테고리 추가
+> 카테고리 추가
 - URL: /category
 - METHOD: POST
+
+#### Request
 ```js
-Request
 Content-Type: application/json
 {
-   title: "ToDo"
+   title: "network"
 }
-Response
+```
+#### Response
+```js
 Status: 201 Created
 Content-Type: application/json
 {
@@ -69,9 +72,16 @@ Content-Type: application/json
    id: 1 // 추가된 북마크 아이디
 }
 ```
+> 카테고리 수정
+- URL: /category
+- METHOD: PUT
+
+> 카테고리 삭제
+- URL: /category
+- METHOD: DELETE
 
 🏷 북마크
-- 북마크 추가
+> 북마크 추가
 - URL: /card
 - METHOD: POST
 
