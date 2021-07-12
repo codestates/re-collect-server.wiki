@@ -137,7 +137,7 @@ Content-Type: application/json
 Response
 Status: 204
 
-> 북마크 포지션 한개 수정
+> 북마크 포지션 한개 수정: 카테고리의 맨 마지막으로 이동되는 경우
 - position을 가장 큰 값으로 바꿔주는 API -> 따라서 조회시 최하단에 출력되게 된다.
 - URL: /bookmarks/:id/position
 - METHOD: PATCH
