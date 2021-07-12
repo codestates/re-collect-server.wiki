@@ -1,3 +1,6 @@
+>📚 explore
+- URL :/
+
 > 🔒 로그인
 - URL: /login
 1. 임시비밀번호 발급 /auth/email
