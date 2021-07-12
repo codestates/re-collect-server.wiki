@@ -97,7 +97,8 @@ Response
 ```js
 {
    bookmarks: [],
-   categories: [{
+   categories: [],
+   reducebookmarks: [{
       id: 13,
       title: "Network",
       bookmarks: [{
