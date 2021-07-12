@@ -1,10 +1,18 @@
 > 🔒 로그인
+- URL: /login
+1. 임시비밀번호 발급 /auth/email
+2. 비밀번호 초기화 /auth/pwd
 
 > 🔓 로그아웃
+- URL: /logout
 
 > 🔐 회원가입
+- URL: /signup
+1. 유저네임 중복 검사 /auth/username
 
 > 프로필
+- URL: /profile
+
 
 > 🏡 홈 
 - 전체 조회
