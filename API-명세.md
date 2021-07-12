@@ -13,9 +13,14 @@
 > access token 재발급
 - URL: /auth/token
 
-> 프로필
+> 프로필 조회
 - URL: /profile
 
+> 프로필 수정
+- URL: /profile/username
+- URL: /profile/pwd
+- URL: /profile/gitRepo
+- URL: /profile/company
 
 > 🏡 홈 
 - 전체 조회
