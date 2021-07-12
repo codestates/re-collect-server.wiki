@@ -98,7 +98,7 @@ Content-Type: application/json
 ```js
 Content-Type: application/json
 {
-    categoryTitle: 1,
+    category: NGINX,
     text: "nginx reverse proxy",
     url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae"
     importance: 1
