@@ -25,7 +25,7 @@
 > 🏡 홈 
 - 전체 조회
 - 콜렉트 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
-- URL: /home
+- URL: /collect
 - METHOD: GET
 ```js
 Response
