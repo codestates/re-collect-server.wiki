@@ -115,6 +115,9 @@ Content-Type: application/json
    position: 3, //북마크 위치 순서
 }
 ```
+> 북마크 visitCount 추가
+- URL: /bookmarks/:id
+- METHOD: PATCH
 
 > 북마크 수정
 - URL: /bookmarks/:id
