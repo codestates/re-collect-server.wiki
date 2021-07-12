@@ -86,7 +86,7 @@ Content-Type: application/json
 - METHOD: PUT
 
 > 카테고리 삭제
-- URL: /category
+- URL: /category/:id
 - METHOD: DELETE
 
 🏷 북마크
