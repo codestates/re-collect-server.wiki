@@ -16,6 +16,9 @@
 > 프로필 조회
 - URL: /profile
 
+> 프로필 삭제
+- URL: /profile
+
 > 프로필 수정
 - URL: /profile/username
 - URL: /profile/pwd
