@@ -90,7 +90,7 @@ Content-Type: application/json
 
 🏷 북마크
 > 북마크 추가
-- URL: /card
+- URL: /bookmark
 - METHOD: POST
 
 #### Request
