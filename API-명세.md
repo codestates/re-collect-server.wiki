@@ -37,6 +37,7 @@ Content-Type: application/json
       title: "Network",
       bookmarks: [{
          id: 1,
+         bookmarkId: 13
          text: "what is the difference between http and https",
          url:"https://www.google.com"
          importance: 0
@@ -45,6 +46,7 @@ Content-Type: application/json
          position: 1, // 카드 위치 순서
       }, {
          id: 2,
+         bookmarkId: 13
          text: "response codes",
          url:"https://app.gitbook.com/@recollect/s/recollect-final/#reset-password"
          importance: 1
@@ -56,7 +58,8 @@ Content-Type: application/json
       id: 24,
       title: "Nginx",
       bookmarks: [{
-         id: 3,
+         id: 3, 
+         bookmarkId: 24
          text: "nginx documents",
          url:"http://nginx.org/en/docs/varindex.html"
          importance: 1
@@ -65,6 +68,7 @@ Content-Type: application/json
          position: 3, 
       }, {
          id: 4,
+         bookmarkId: 24
          text: "nginx reverse proxy",
          url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae"
          importance: 1
