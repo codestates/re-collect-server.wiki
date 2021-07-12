@@ -1,5 +1,5 @@
 >📚 explore
-- URL :/
+- URL :/expore
 
 > 🔒 로그인
 - URL: /login
