@@ -76,26 +76,7 @@ Content-Type: application/json
 }
 ```
 > 🗂 카테고리
-> 카테고리 추가
-- URL: /category
-- METHOD: POST
 
-#### Request
-```js
-Content-Type: application/json
-{
-   title: "network"
-}
-```
-#### Response
-```js
-Status: 201 Created
-Content-Type: application/json
-{
-   status: "success",
-   id: 1 // 추가된 북마크 아이디
-}
-```
 > 카테고리 수정
 - URL: /category
 - METHOD: PUT
