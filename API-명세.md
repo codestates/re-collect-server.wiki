@@ -10,6 +10,9 @@
 - URL: /signup
 1. 유저네임 중복 검사 /auth/username
 
+> access token 재발급
+- URL: /auth/token
+
 > 프로필
 - URL: /profile
 
