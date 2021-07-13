@@ -1,32 +1,49 @@
->📚 explore
+>📚 explore 페이지 조회
+- 비회원 유저가 전체 조회하는 경우
+- explore 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
 - URL :/expore
+- Response
+```js
+200 { users, message: 'welcome to explore' }
+501 { message: 'failed'}
+```
+
+***
 
 > 🔒 로그인
 - URL: /login
 1. 임시비밀번호 발급 /auth/tmp
+- Response
 ```js
 200 { "message": "login failed" }
 401 { "message" : "incorrect information" }
 501 { "message" : "failed" }
 ```
 2. 비밀번호 초기화 /auth/pwd
+- Response
 ```js
 200 { "message" : "ok" }
 422{ "message" : "incorrect information"}
 500 { "message" : "failed" }
 ```
 
+***
+
 > 🔓 로그아웃
 - URL: /logout
+- Response
 ```js
 200 { "message" : "ok" }
 401 { "message" : "not our user" }
 501 { "message" : "failed" }
 ```
 
+***
+
 > 🔐 회원가입
 - URL: /signup
  (1) 유저네임 중복 검사 /auth/username
+- Response
 ```js
 200 { "message" : "valid username" }
 422 { "message" : "incorrect information" }
@@ -34,6 +51,7 @@
 501 { "message" : "failed" }
 ```
 (2) 이메일 중복 검사 /auth/email
+- Response
 ```js
 200 { "message" : "valid email" }
 422 { "message" : "incorrect information" }
@@ -41,14 +59,21 @@
 501 { "message" : "failed" }
 ```
 
+***
+
 > access token 재발급
 - URL: /auth/token
+- Response
 ```js
 200 { "message": "login successfully" }
 401 { "message" : "invalid refresh token" }
 ```
+
+***
+
 > 프로필 조회
 - URL: /profile
+- Response
 ```js
 200 { 
   "user" : user,
@@ -61,6 +86,7 @@
 
 > 프로필 삭제
 - URL: /profile
+- Response
 ```js
 205 { "message" : "deleted account successfully" }
 401 { "message" : "invalid access token" }
@@ -80,20 +106,22 @@ Content-Type: application/json
 - URL: /profile/gitRepo
 - URL: /profile/company
 
-### Response
+Response
 ```js
 200 { "message" : "edited profile successfully" }
 401 { "message" : "invalid access token" }
 422 { "message" : "incorrect information" }
 ```
 
-> 🏡 홈 
+***
+
+> 🏡 콜렉트 페이지 조회 
 - 전체 조회
 - 콜렉트 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
 - URL: /collect
 - METHOD: GET
 Content-Type: application/json
-Response
+- Response
 ```js
 {
    bookmarks: [],
@@ -148,11 +176,15 @@ Response
 401 { "message" : "invalid access token" }
 500 { "message" : "failed" }
 ```
+
+***
+
 > 🗂 카테고리
 
 > 카테고리 수정
 - URL: /category
 - METHOD: PUT
+- Resonse
 ```js
 200 { "message" : "edited successfully" }
 401 { "message" : "invalid access token" }
@@ -162,19 +194,22 @@ Response
 > 카테고리 삭제
 - URL: /category/:id
 - METHOD: DELETE
-### Response
+- Response
 ```js
 200 { "message" : "deleted successfully" }
 401 { "message" : "invalid access token" }
 501 { "message" : "failed" }
 ```
 
+***
+
+
 🏷  북마크
 > 북마크 추가
 - URL: /bookmark
 - METHOD: POST
 Content-Type: application/json
-#### Request
+- Request
 ```js
 {
     category: NGINX,
@@ -184,10 +219,9 @@ Content-Type: application/json
     color:#f24626
 }
 ```
-#### Response
-```js
-Status: 201 Created
+- Response
 Content-Type: application/json
+```js
 201 Created { "message" : "created successfully" }
 401  Unauthorized { "message" : "invalid access token" }
 501 Not Implemented { "message" : "failed" }
@@ -200,7 +234,7 @@ Content-Type: application/json
 > 북마크 수정
 - URL: /bookmarks/:id
 - METHOD: PUT
-### Request
+- Request
 Content-Type: application/json
 ```js
 {
@@ -212,7 +246,7 @@ Content-Type: application/json
     visitCounts:0
 }
 ```
-Response
+- Response
 ```js
 200 { "message" : "edited successfully" }
 401 { "message" : "invalid access token" }
@@ -223,12 +257,12 @@ Response
 - position을 가장 큰 값으로 바꿔주는 API -> 따라서 조회시 최하단에 출력되게 된다.
 - URL: /bookmarks/:id/position
 - METHOD: PATCH
-### Request
-```js
+- Request
 Content-Type: application/json
+```js
 { categoryId: 1 }
 ```
-### Response
+- Response
 ```js
 200 { "message" : "ok" }
 401 { "message" : "invalid access token" }
@@ -239,13 +273,12 @@ Content-Type: application/json
 - dragNo의 position을 dropNo의 position으로 바꿔준 뒤, 하위 카드들의 모든 position을 1씩 더하는 API
 - URL: /bookmarks/:dragId/:dropId/position
 - METHOD: PATCH
-
-### Request
-```js
+- Request
 Content-Type: application/json
+```js
 { categoryId: 1 }
 ```
-### Response
+- Response
 ```js
 200 { "message" : "ok" }
 401 { "message" : "invalid access token" }
@@ -255,11 +288,12 @@ Content-Type: application/json
 > 북마크 삭제
 - URL: /bookmakrs/:id
 - METHOD: DELETE
-
-### Response
+- Response
 ```js
 200 { "message" : "deleted successfully" }
 401 { "message" : "invalid access token" }
 501 { "message" : "failed" }
 ```
 
+
+***
