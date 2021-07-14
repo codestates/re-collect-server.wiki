@@ -18,7 +18,7 @@
 - Request
 ```js
 {
-  "email": //user's email
+  email //user's email
 }
 ```
 - Response
@@ -32,8 +32,8 @@
 - Request
 ```js
 {
-  "tempPwd": //temporary password
-  "pwd": //reset password
+  tempPwd //temporary password
+  pwd //reset password
 }
 ```
 - Response
@@ -48,8 +48,8 @@
 - Request
 ```js
 {
- "email": //user's email
- "pwd": //user's password
+  email //user's email
+  pwd //user's password
 }
 ```
 
@@ -58,7 +58,6 @@
 > 🔓 로그아웃
 - URL: /logout
 - METHOD: GET
-```
 - Response
 ```js
 200 { "message" : "ok" }
@@ -107,11 +106,7 @@
 - METHOD: GET
 - Response
 ```js
-200 { 
-  "user" : user,
-  "bookmark" : bookmark,
-  "message" : "get profile successfully" 
-}
+200 { "user" : user, "bookmark" : bookmark, "message" : "get profile successfully" }
 401 { "message" : "invalid access token" }
 500 { "message" : "failed" }
 ```
@@ -127,17 +122,38 @@
 ```
 
 > 프로필 수정
-- Request
-Content-Type: application/json
+
 - URL: /profile/username
-- URL: /profile/pwd
+- Request
+- Content-Type: application/json
 ```js
-{  pwd:
-   newPwd:
+{  username: //changing username
+}
+```
+- URL: /profile/pwd
+- Request
+- Content-Type: application/json
+```js
+{  pwd: //current password
+   newPwd: //new password
 }
 ```
 - URL: /profile/gitRepo
+- Request
+- Content-Type: application/json
+```js
+{  
+   gitRepo: //changing gitRepo
+}
+```
 - URL: /profile/company
+- Request
+- Content-Type: application/json
+```js
+{  
+  company: //changing company
+}
+```
 
 Response
 ```js
@@ -158,8 +174,8 @@ Response
 ```js
 {
    bookmarks: [],
-   categories: [],
-   reducebookmarks: [{
+   category: ["db", "API"],
+   reducedbookmarks: [{
       id: 13,
       title: "Network",
       bookmarks: [{
