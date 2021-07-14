@@ -1,7 +1,8 @@
 >📚 explore 페이지 조회
 - 비회원 유저가 전체 조회하는 경우
 - explore 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
-- URL :/expore
+- URL: /expore
+- METHOD: GET
 - Response
 ```js
 200 { users, "message": "welcome to explore" }
@@ -11,8 +12,15 @@
 ***
 
 > 🔒 로그인
-- URL: /login
+
 1. 임시비밀번호 발급 /auth/tmp
+- METHOD: POST
+- Request
+```js
+{
+  "email": //user's email
+}
+```
 - Response
 ```js
 200 { "message": "login failed" }
@@ -20,17 +28,37 @@
 501 { "message" : "failed" }
 ```
 2. 비밀번호 초기화 /auth/pwd
+- METHOD: POST
+- Request
+```js
+{
+  "tempPwd": //temporary password
+  "pwd": //reset password
+}
+```
 - Response
 ```js
 200 { "message" : "ok" }
 422 { "message" : "incorrect information"}
 500 { "message" : "failed" }
 ```
+3. 로그인 
+- URL: /login
+- METHOD: POST
+- Request
+```js
+{
+ "email": //user's email
+ "pwd": //user's password
+}
+```
 
 ***
 
 > 🔓 로그아웃
 - URL: /logout
+- METHOD: GET
+```
 - Response
 ```js
 200 { "message" : "ok" }
@@ -42,6 +70,7 @@
 
 > 🔐 회원가입
 - URL: /signup
+- METHOD: POST
  (1) 유저네임 중복 검사 /auth/username
 - Response
 ```js
@@ -63,6 +92,7 @@
 
 > access token 재발급
 - URL: /auth/token
+- METHOD: GET
 - Response
 ```js
 200 { "message": "login successfully" }
@@ -74,6 +104,7 @@
 
 > 프로필 조회
 - URL: /profile
+- METHOD: GET
 - Response
 ```js
 200 { 
@@ -87,6 +118,7 @@
 
 > 프로필 삭제
 - URL: /profile
+- METHOD: DELETE
 - Response
 ```js
 205 { "message" : "deleted account successfully" }
@@ -95,13 +127,13 @@
 ```
 
 > 프로필 수정
+- Request
 Content-Type: application/json
 - URL: /profile/username
 - URL: /profile/pwd
 ```js
 {  pwd:
-  newPwd1:
-  newPwd2:
+   newPwd:
 }
 ```
 - URL: /profile/gitRepo
@@ -121,7 +153,7 @@ Response
 - 콜렉트 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
 - URL: /collect
 - METHOD: GET
-Content-Type: application/json
+- Content-Type: application/json
 - Response
 ```js
 {
@@ -185,6 +217,7 @@ Content-Type: application/json
 > 카테고리 수정
 - URL: /category
 - METHOD: PUT
+- Content-Type: application/json
 - Resonse
 ```js
 200 { "message" : "edited successfully" }
@@ -209,7 +242,7 @@ Content-Type: application/json
 > 북마크 추가
 - URL: /bookmark
 - METHOD: POST
-Content-Type: application/json
+- Content-Type: application/json
 - Request
 ```js
 {
@@ -221,7 +254,6 @@ Content-Type: application/json
 }
 ```
 - Response
-Content-Type: application/json
 ```js
 201 Created { "message" : "created successfully" }
 401  Unauthorized { "message" : "invalid access token" }
@@ -236,21 +268,21 @@ Content-Type: application/json
 - URL: /bookmarks/:id
 - METHOD: PUT
 - Request
-Content-Type: application/json
+- Content-Type: application/json
 ```js
 {
-    categoryId: 1,
+    category: "NGINX,
     text: "nginx reverse proxy",
     url:https://blog.webf.zone/ultimate-guide-to-http-cookies-2aa3e083dbae",
     importance: 1,
-    color:#f24626,
-    visitCounts:0
+    color:#f24626
 }
 ```
 - Response
 ```js
 200 { "message" : "edited successfully" }
 401 { "message" : "invalid access token" }
+422 { "message" : "incorrect information" }
 501 { "message" : "failed" }
 ```
 
@@ -259,7 +291,7 @@ Content-Type: application/json
 - URL: /bookmarks/:id/position
 - METHOD: PATCH
 - Request
-Content-Type: application/json
+- Content-Type: application/json
 ```js
 { categoryId: 1 }
 ```
@@ -267,6 +299,7 @@ Content-Type: application/json
 ```js
 200 { "message" : "ok" }
 401 { "message" : "invalid access token" }
+422 { "message" : "incorrect information" }
 501 { "message" : "failed" }
 ```
 
@@ -275,7 +308,7 @@ Content-Type: application/json
 - URL: /bookmarks/:dragId/:dropId/position
 - METHOD: PATCH
 - Request
-Content-Type: application/json
+- Content-Type: application/json
 ```js
 { categoryId: 1 }
 ```
@@ -283,6 +316,7 @@ Content-Type: application/json
 ```js
 200 { "message" : "ok" }
 401 { "message" : "invalid access token" }
+422 { "message" : "incorrect information" }
 501 { "message" : "failed" }
 ```
 
@@ -293,6 +327,7 @@ Content-Type: application/json
 ```js
 200 { "message" : "deleted successfully" }
 401 { "message" : "invalid access token" }
+422 { "message" : "incorrect information" }
 501 { "message" : "failed" }
 ```
 
