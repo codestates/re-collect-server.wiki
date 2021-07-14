@@ -271,9 +271,9 @@ Response
 ```
 - Response
 ```js
-201 Created { "message" : "created successfully" }
-401  Unauthorized { "message" : "invalid access token" }
-501 Not Implemented { "message" : "failed" }
+201 { "message" : "created successfully" }
+401 { "message" : "invalid access token" }
+501 { "message" : "failed" }
 
 ```
 > 북마크 visitCount 추가
