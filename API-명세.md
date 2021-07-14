@@ -4,8 +4,8 @@
 - URL :/expore
 - Response
 ```js
-200 { users, message: 'welcome to explore' }
-501 { message: 'failed'}
+200 { users, "message": "welcome to explore" }
+501 { "message": "failed"}
 ```
 
 ***
@@ -23,7 +23,7 @@
 - Response
 ```js
 200 { "message" : "ok" }
-422{ "message" : "incorrect information"}
+422 { "message" : "incorrect information"}
 500 { "message" : "failed" }
 ```
 
