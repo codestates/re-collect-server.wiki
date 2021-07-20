@@ -1,3 +1,6 @@
+[Gitbook Link](https://app.gitbook.com/@re-re-collect/s/re-re-collect/)
+
+
 >📚 explore 페이지 조회
 - 비회원 유저가 전체 조회하는 경우
 - explore 페이지 홈화면에서 조회될 전체 데이터를 응답한다.
